@@ -17,4 +17,5 @@ module "yc_instances_node" {
         }
     }
   }
+  ssh_key = "~/.ssh/pub_key_for_ansible"
 }
