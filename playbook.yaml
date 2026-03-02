@@ -1,13 +1,13 @@
-- name: Install Grafana 
+- name: Install Grafana
   hosts: worker_1
-  become: yes
+  become: true
   tasks:
     - name: Install Grafana
       apt:
         update_cache: true
-        name: grafana 
+        name: grafana
     - name: Enable and start Grafana service
       ansible.builtin.systemd_service:
-        name: grafana-server 
+        name: grafana-server
         state: started
-        enabled: yes
+        enabled: true
