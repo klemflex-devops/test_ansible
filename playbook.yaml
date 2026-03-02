@@ -4,12 +4,6 @@
   hosts: localhost
   connection: local
 
-  # определение переменной в разделе vars:
-  vars_files:
-    - app_vars.yml
-  vars:
-    my_variable: "Hello from playbook!"
-
   tasks:
     - name: Вывод переменной из плейбука
       vars:
