@@ -1,0 +1,19 @@
+image: askeladq/my-terraform:1.14
+stages:
+  - test
+
+default:
+  tags:
+    - local
+
+terraform_validate:
+  stage: test
+  script:
+    - cd terraform && terraform init -backend=false
+    - terraform validate
+
+yaml_lint:
+  stage: test
+  script:
+    - sudo apt-get install yamllint
+    - yamllint *.yaml
