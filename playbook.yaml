@@ -5,9 +5,10 @@
   connection: local
 
   # определение переменной в разделе vars:
+  vars_files:
+    - app_vars.yml
   vars:
-    # имя переменной и значение
-    my_variable: "Hello practicum"
+    my_variable: "Hello from playbook!"
 
   tasks:
     - name: Вывод переменной
