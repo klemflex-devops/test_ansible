@@ -1,0 +1,13 @@
+- name: Install Grafana 
+  hosts: worker_1
+  become: yes
+  tasks:
+    - name: Install Grafana
+      apt:
+        update_cache: true
+        name: grafana 
+    - name: Enable and start Grafana service
+      systemd_service:
+        name: grafana-server 
+        state: started
+        enabled: yes
