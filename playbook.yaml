@@ -3,6 +3,8 @@
   # делегировать выполнение на управляющий хост можно параметрами:
   hosts: localhost
   connection: local
+  vars_files:
+        - app_vars.yml
 
   tasks:
     - name: Вывод переменной из плейбука
@@ -12,9 +14,7 @@
       debug:
         # обращение к значению переменной по имени с помощью конструкции {{ }}
         msg: "{{ my_variable }}"
-        
+
     - name: Вывод переменной из файла
-      vars_files:
-        - app_vars.yml
       debug:
         msg: "{{ my_variable }}"
