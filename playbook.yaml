@@ -7,7 +7,7 @@
         update_cache: true
         name: grafana 
     - name: Enable and start Grafana service
-      systemd_service:
+      ansible.builtin.systemd_service:
         name: grafana-server 
         state: started
         enabled: yes
