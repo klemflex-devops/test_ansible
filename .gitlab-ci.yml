@@ -1,4 +1,4 @@
-image: askeladq/my-terraform:1.14
+image: ubuntu
 stages:
   - test
 
