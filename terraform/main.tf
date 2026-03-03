@@ -25,12 +25,14 @@ module "yc_instances_node" {
             cores = 2
             memory = 4
         }
-        extra_disks = {
-          "backup" = {
-            name = "s3205831-backup"
-            size = 40
-            type = "network-hdd"
-            }
+    }
+    "vm-worker" = {
+      name = "s3205831-ansible-worker-centos"
+        node_count = 1
+        image_id = "fd84cmtk4glnq12cso0d"
+        resources = {
+            cores = 2
+            memory = 2
         }
     }
   }
