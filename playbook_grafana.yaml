@@ -10,6 +10,7 @@
     - name: Check installed Grafana
       command: which grafana-server
       register: grafana_installed
+      ignore_errors: yes
 
     - name: Install Grafana for Debian-based
       # задачи можно объединять в блоки и проверять условными конструкциями выполнение целого блока. В этом примере в блоке одна задача, но их может быть больше.
