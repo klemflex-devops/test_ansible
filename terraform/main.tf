@@ -21,6 +21,7 @@ module "yc_instances_node" {
       name = "s3205831-ansible-worker"
         node_count = 3
         image_id = "fd835npr436ep5g144gq"
+        size_boot = 30
         resources = {
             cores = 2
             memory = 4
