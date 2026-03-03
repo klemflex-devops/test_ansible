@@ -1,7 +1,4 @@
-- name: Install and configure Grafana
-  hosts: debain_servers
-  become: yes
-  
+- name: Install and configure Grafana  
   tasks:
     - name: Check installed Grafana
       command: which grafana-server
