@@ -4,19 +4,31 @@ module "yc_instances_node" {
     "vm-master" = {
         name = "s3205831-ansible-master"
         node_count = 1
-        size_boot_disk = 40
         resources = {
             cores = 4
             memory = 4
         }
+        extra_disks = {
+          "backup" = {
+            name = "s3205831-backup"
+            size = 40
+            type = "network-hdd"
+            }
+        }
     }
     "vm-worker" = {
       name = "s3205831-ansible-worker"
-        node_count = 2
-        size_boot_disk = 40
+        node_count = 3
         resources = {
             cores = 2
             memory = 4
+        }
+        extra_disks = {
+          "backup" = {
+            name = "s3205831-backup"
+            size = 40
+            type = "network-hdd"
+            }
         }
     }
   }  
