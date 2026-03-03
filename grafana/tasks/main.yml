@@ -1,38 +1,36 @@
-- name: Install and configure Grafana  
-  tasks:
-    - name: Check installed Grafana
-      command: which grafana-server
-      register: grafana_installed
-      ignore_errors: yes
-    
-    - name: check url pkg
-      uri:
-        url: "{{ grafana_url }}"
-      register: grafana_pkg_url
+- name: Check installed Grafana
+  command: which grafana-server
+  register: grafana_installed
+  ignore_errors: yes
 
-    - name: Install Grafana for Debian-based
-      # задачи можно объединять в блоки и проверять условными конструкциями выполнение целого блока. В этом примере в блоке одна задача, но их может быть больше.
-      block:
-      - name: Install package deb
-        apt:
-          update_cache: yes
-          deb: "{{ grafana_url }}"
-      # условная конструкция на весь блок
-      - name: Include grafana-server in systemd
-        systemd:
-          name: grafana-server
-          state: started
-          enabled: true
+- name: check url pkg
+  uri:
+    url: "{{ grafana_url }}"
+  register: grafana_pkg_url
 
-      when: 
-        - grafana_installed.rc != 0
-        - grafana_pkg_url.status == 200
+- name: Install Grafana for Debian-based
+  # задачи можно объединять в блоки и проверять условными конструкциями выполнение целого блока. В этом примере в блоке одна задача, но их может быть больше.
+  block:
+  - name: Install package deb
+    apt:
+      update_cache: yes
+      deb: "{{ grafana_url }}"
+  # условная конструкция на весь блок
+  - name: Include grafana-server in systemd
+    systemd:
+      name: grafana-server
+      state: started
+      enabled: true
 
-    - name: Install Grafana on RedHat-based systems
-      block:
-      - name: Install package rpm
-        dnf:
-          state: present
-          name: python3-dnf
-          name: https://dl.grafana.com/oss/release/grafana_{{ grafana_version }}_amd64.rpm
-      when: ansible_os_family == "RedHat"
+  when: 
+    - grafana_installed.rc != 0
+    - grafana_pkg_url.status == 200
+
+- name: Install Grafana on RedHat-based systems
+  block:
+  - name: Install package rpm
+    dnf:
+      state: present
+      name: python3-dnf
+      name: https://dl.grafana.com/oss/release/grafana_{{ grafana_version }}_amd64.rpm
+  when: ansible_os_family == "RedHat"
