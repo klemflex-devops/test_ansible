@@ -33,7 +33,7 @@
 
       when: 
         - grafana_installed.rc != 0
-        - grafana_pkg_url.rc == 200
+        - grafana_pkg_url.status == 200
 
     - name: Install Grafana on RedHat-based systems
       block:
