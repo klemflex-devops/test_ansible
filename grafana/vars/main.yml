@@ -5,4 +5,4 @@ grafana_admin: super-admin
 grafana_password: default-pass
 grafana_databasepath: grafananew2.db
 env_type: production
-log_config_mode: syslog
+log_config_mode: file
