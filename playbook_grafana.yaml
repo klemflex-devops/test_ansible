@@ -14,7 +14,7 @@
     
     - name: check url pkg
       uri:
-        url: {{ grafana_url }}
+        url: "{{ grafana_url }}"
       register: grafana_pkg_url
 
     - name: Install Grafana for Debian-based
@@ -23,7 +23,7 @@
       - name: Install package deb
         apt:
           update_cache: yes
-          deb: {{ grafana_url }}
+          deb: "{{ grafana_url }}"
       # условная конструкция на весь блок
       - name: Include grafana-server in systemd
         systemd:
