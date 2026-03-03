@@ -1,10 +1,10 @@
 - name: Install and configure Grafana
   hosts: debain_servers
   become: yes
-
   # версию grafana вынесем в отдельную переменную
   vars:
     grafana_version: 12.1.0
+    grafana_url: https://dl.grafana.com/oss/release/grafana_{{ grafana_version }}_amd64.debKLIM
 
   tasks:
     - name: Check installed Grafana
@@ -14,7 +14,7 @@
     
     - name: check url pkg
       uri:
-        url: https://dl.grafana.com/oss/release/grafana_{{ grafana_version }}_amd64.deb
+        url: grafana_url
       register: grafana_pkg_url
 
     - name: Install Grafana for Debian-based
@@ -23,7 +23,7 @@
       - name: Install package deb
         apt:
           update_cache: yes
-          deb: https://dl.grafana.com/oss/release/grafana_{{ grafana_version }}_amd64.deb
+          deb: grafana_url
       # условная конструкция на весь блок
       - name: Include grafana-server in systemd
         systemd:
