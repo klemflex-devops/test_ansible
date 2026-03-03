@@ -1,5 +1,5 @@
 - name: Install and configure Grafana
-  hosts: worker_4
+  hosts: debain_servers
   become: yes
 
   # версию grafana вынесем в отдельную переменную
@@ -7,6 +7,9 @@
     grafana_version: 12.1.0
 
   tasks:
+    - name: Check installed Grafana
+      command: which grafana-server
+      register: grafana_installed
 
     - name: Install Grafana for Debian-based
       # задачи можно объединять в блоки и проверять условными конструкциями выполнение целого блока. В этом примере в блоке одна задача, но их может быть больше.
@@ -16,7 +19,13 @@
           update_cache: yes
           deb: https://dl.grafana.com/oss/release/grafana_{{ grafana_version }}_amd64.deb
       # условная конструкция на весь блок
-      when: ansible_os_family == "Debian"
+      - name: Include grafana-server in systemd
+        systemd:
+          name: grafana-server
+          state: started
+          enabled: true
+
+      when: grafana_installed.rc != 0
 
     - name: Install Grafana on RedHat-based systems
       block:
