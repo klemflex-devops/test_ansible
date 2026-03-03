@@ -17,7 +17,15 @@ module "yc_instances_node" {
             }
         }
     }
-
+    "vm-worker" = {
+      name = "s3205831-ansible-worker"
+        node_count = 3
+        image_id = "fd835npr436ep5g144gq"
+        resources = {
+            cores = 2
+            memory = 4
+        }
+    }
   }
   ssh_key = "~/.ssh/pub_key_for_ansible"
 }
