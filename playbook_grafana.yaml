@@ -31,7 +31,9 @@
           state: started
           enabled: true
 
-      when: grafana_installed.rc != 0 && grafana_pkg_url.rc == 200
+      when: 
+        - grafana_installed.rc != 0
+        - grafana_pkg_url.rc == 200
 
     - name: Install Grafana on RedHat-based systems
       block:
