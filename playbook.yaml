@@ -2,7 +2,6 @@
   # некоторые демо работы переменных можно выполнять на управляющем хосте
   # делегировать выполнение на управляющий хост можно параметрами:
   hosts: practicum_servers
-  connection: local
   vars_files:
         - app_vars.yml
   gather_facts: yes
