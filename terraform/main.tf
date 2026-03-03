@@ -26,7 +26,7 @@ module "yc_instances_node" {
             memory = 4
         }
     }
-    "vm-worker" = {
+    "vm-worker-centos" = {
       name = "s3205831-ansible-worker-centos"
         node_count = 1
         image_id = "fd84cmtk4glnq12cso0d"
