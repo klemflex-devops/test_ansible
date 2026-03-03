@@ -8,3 +8,5 @@ all:
           ansible_host: 10.128.0.64
         worker_3:
           ansible_host: 10.128.0.76
+        worker_4:
+          ansible_host: 10.128.0.95
