@@ -5,3 +5,24 @@ admin_password = {{ grafana_password }}
 
 [database]
 path = {{ grafana_databasepath }}
+
+[log]
+mode = {{ log_config_mode | default('file') }}
+{# Небольшие условия можно прописывать прямо в дефолте #}
+level = {{ log_config_level | default('debug' if env_type == 'production' else 'info' ) }}
+
+{% if log_config_mode == 'file' %}
+logs_path = {{ log_config_path | default('/var/log/grafana') }}
+log_file_name = {{ log_config_filename | default('grafana.log') }}
+max_lines = {{ log_config_max_lines | default(100000) }}
+max_size = {{ log_config_max_size | default(100) }} 
+daily_rotate = {{ log_config_daily_rotate | default(true) | lower }}
+max_days = {{ log_config_max_days | default(30) }}
+
+{% elif log_config_mode == 'syslog' %}
+syslog_address = {{ log_config_syslog_address | default('localhost:514') }}
+syslog_facility = {{ log_config_facility | default('daemon') }}
+syslog_format = {{ log_config_format | default('rfc5424') }}
+{% endif %} 
+
+
