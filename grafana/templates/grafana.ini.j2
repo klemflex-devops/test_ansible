@@ -1,9 +1,7 @@
 [security]
 # Новые логин и пароль для авторизации
-admin_user = klim
-admin_password = 1234
+admin_user = {{ grafana_admin }}
+admin_password = {{ grafana_password }}
 
 [database]
-# Так как Grafana создаёт базу с логином и паролем из конфига при первичной инициализации,
-# то для простоты переименуем базу sqlite, чтобы Grafana создала её заново
-path = grafananewsecond.db
+path = {{ grafana_databasepath }}
