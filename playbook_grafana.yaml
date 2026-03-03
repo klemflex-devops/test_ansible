@@ -4,7 +4,7 @@
   # версию grafana вынесем в отдельную переменную
   vars:
     grafana_version: 12.1.0
-    grafana_url: https://dl.grafana.com/oss/release/grafana_{{ grafana_version }}_amd64.debKLIM
+    grafana_url: https://dl.grafana.com/oss/release/grafana_{{ grafana_version }}_amd64.deb
 
   tasks:
     - name: Check installed Grafana
