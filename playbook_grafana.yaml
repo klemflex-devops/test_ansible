@@ -7,21 +7,21 @@
     grafana_version: 12.1.0
 
   tasks:
-    # модуль fail вернёт сообщение об ошибке и завершит плейбук
-    - name: Check if OS is Debian-based
-      fail:
-        msg: "Этот плейбук предназначен только для Debian-based систем. Текущая ОС: {{ ansible_os_family }}"
-      # условная конструкция проверяет переменную из фактов. Если условие выполняется, запускается выполнение задачи. В ином случае задача пропукается со статусом `skipping`
-      when: ansible_os_family != "Debian"
 
-    - name: Install Grafana
-      apt:
-        update_cache: yes
-        # используем переменную, которую определили выше
-        deb: https://dl.grafana.com/oss/release/grafana_{{ grafana_version }}_amd64.deb
+    - name: Install Grafana for Debian-based
+      # задачи можно объединять в блоки и проверять условными конструкциями выполнение целого блока. В этом примере в блоке одна задача, но их может быть больше.
+      block:
+      - name: Install package deb
+        apt:
+          update_cache: yes
+          deb: https://dl.grafana.com/oss/release/grafana_{{ grafana_version }}_amd64.deb
+      # условная конструкция на весь блок
+      when: ansible_os_family == "Debian"
 
-    - name: Enable and start Grafana service
-      systemd_service:
-        name: grafana-server
-        state: started
-        enabled: yes
+    - name: Install Grafana on RedHat-based systems
+      block:
+      - name: Install package rpm
+        dnf:
+          state: present
+          name: https://dl.grafana.com/oss/release/grafana_{{ grafana_version }}_amd64.rpm
+      when: ansible_os_family == "RedHat"
