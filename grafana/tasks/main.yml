@@ -34,3 +34,12 @@
       name: python3-dnf
       name: https://dl.grafana.com/oss/release/grafana_{{ grafana_version }}_amd64.rpm
   when: ansible_os_family == "RedHat"
+
+- name: Copy Grafana config
+  copy:
+    src: files/grafana.ini
+    dest: /etc/grafana/grafana.ini
+    owner: root
+    group: grafana
+    mode: '0640'
+  notify: Restart Grafana
