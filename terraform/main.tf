@@ -31,6 +31,7 @@ module "yc_instances_node" {
             }
         }
     }
-  }  
+  }
+  family = "ubuntu-2004-lts"  
   ssh_key = "~/.ssh/pub_key_for_ansible"
 }
