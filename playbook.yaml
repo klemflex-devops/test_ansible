@@ -8,7 +8,6 @@
     - role: grafana
       when: 
         - inventory_hostname == "grafana"
-    - role:
-        - nginx
+    - role: nginx
       when: 
         - inventory_hostname == "nginx"
