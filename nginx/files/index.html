@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nginx is OK</title>
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; margin: 0; background:#0b1220; color:#e6eefc; }
+    .wrap { max-width: 900px; margin: 0 auto; padding: 48px 20px; }
+    .card { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: 16px; padding: 28px; }
+    h1 { margin: 0 0 10px; font-size: 32px; }
+    p { margin: 0 0 14px; line-height: 1.5; opacity: .9; }
+    code { background: rgba(0,0,0,.35); padding: 2px 6px; border-radius: 6px; }
+    .pill { display:inline-block; padding:6px 10px; border-radius: 999px; background:#22c55e; color:#07210f; font-weight: 700; font-size: 12px; }
+    .muted { opacity: .75; }
+    footer { margin-top: 16px; font-size: 12px; opacity: .7; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <span class="pill">OK</span>
+      <h1>Nginx работает ✅</h1>
+      <p>Это статическая страница, отдаётся nginx.</p>
+      <p class="muted">
+        Проверь конфиг: <code>nginx -t</code> • перезагрузка: <code>systemctl reload nginx</code>
+      </p>
+      <footer>
+        <span id="ts"></span>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    const d = new Date();
+    document.getElementById('ts').textContent = `Время на клиенте: ${d.toLocaleString('ru-RU')}`;
+  </script>
+</body>
+</html>

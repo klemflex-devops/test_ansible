@@ -5,3 +5,8 @@
       name: nginx
       state: started
       enabled: true
+
+- name: nginx systemd reboot
+  systemd:
+    name: nginx
+    state: restarted
