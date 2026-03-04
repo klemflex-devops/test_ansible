@@ -21,7 +21,6 @@
       name: grafana-server
       state: started
       enabled: true
-
   when: 
     - grafana_installed.rc != 0
     - grafana_pkg_url.status == 200
