@@ -1,8 +1,14 @@
 - name: Install and configure Grafana
-  hosts: worker_2
+  hosts: debain_servers
   become: yes
 
   # Новая директива, где указаны пути до вызываемых ролей
   # В этом примере директория с ролью находится вместе с файлом плейбука
   roles:
-    - grafana
+    - role: grafana
+      when: 
+        - inventory_hostname == "grafana"
+    - role:
+        - nginx
+      when: 
+        - inventory_hostname == "nginx"

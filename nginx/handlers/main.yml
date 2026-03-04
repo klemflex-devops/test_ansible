@@ -1,2 +1,7 @@
 ---
 # handlers file for nginx
+- name: nginx systemd
+  systemd:
+      name: nginx
+      state: started
+      enabled: true

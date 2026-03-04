@@ -2,15 +2,7 @@ all:
   children:
     debain_servers:
       hosts:
-        worker_1:
-          ansible_host: 10.128.0.80
-        worker_2:
-          ansible_host: 10.128.0.77
-        worker_3:
-          ansible_host: 10.128.0.94
-    RedHat_servers:   
-      hosts: 
-        worker_4:
-          ansible_host: 10.128.0.95
-          ansible_user: centos
-          ansible_python_interpreter: /usr/libexec/platform-python
+        grafana:
+          ansible_host: 10.128.0.43
+        nginx:
+          ansible_host: 10.128.0.67
