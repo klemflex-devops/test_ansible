@@ -17,9 +17,19 @@ module "yc_instances_node" {
             }
         }
     }
-    "vm-worker" = {
-      name = "s3205831-ansible-worker"
-        node_count = 3
+    "vm-grafana" = {
+      name = "s3205831-grafana"
+        node_count = 1
+        image_id = "fd835npr436ep5g144gq"
+        size_boot = 30
+        resources = {
+            cores = 2
+            memory = 4
+        }
+    }
+    "vm-nginx" = {
+      name = "s3205831-nginx"
+        node_count = 1
         image_id = "fd835npr436ep5g144gq"
         size_boot = 30
         resources = {
