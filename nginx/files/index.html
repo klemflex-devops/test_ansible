@@ -3,37 +3,408 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Nginx is OK</title>
+  <title>Nginx Heavy Static — Big DOM</title>
   <style>
-    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; margin: 0; background:#0b1220; color:#e6eefc; }
-    .wrap { max-width: 900px; margin: 0 auto; padding: 48px 20px; }
-    .card { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: 16px; padding: 28px; }
-    h1 { margin: 0 0 10px; font-size: 32px; }
-    p { margin: 0 0 14px; line-height: 1.5; opacity: .9; }
-    code { background: rgba(0,0,0,.35); padding: 2px 6px; border-radius: 6px; }
-    .pill { display:inline-block; padding:6px 10px; border-radius: 999px; background:#22c55e; color:#07210f; font-weight: 700; font-size: 12px; }
-    .muted { opacity: .75; }
-    footer { margin-top: 16px; font-size: 12px; opacity: .7; }
+    :root{
+      --bg:#0b1220; --fg:#e6eefc; --muted:rgba(230,238,252,.75);
+      --card:rgba(255,255,255,.06); --border:rgba(255,255,255,.12);
+      --accent:#22c55e; --accent2:#60a5fa;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--fg);}
+    a{color:var(--accent2);text-decoration:none}
+    a:hover{text-decoration:underline}
+    header{
+      position:sticky;top:0;z-index:10;
+      background:rgba(17,26,51,.92);
+      backdrop-filter: blur(8px);
+      border-bottom:1px solid var(--border);
+    }
+    .wrap{max-width:1200px;margin:0 auto;padding:18px 16px;}
+    .top{
+      display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;
+    }
+    .brand{display:flex;gap:12px;align-items:center}
+    .pill{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:999px;background:var(--accent);color:#07210f;font-weight:800;font-size:12px;}
+    .pill small{opacity:.8;font-weight:700}
+    .muted{color:var(--muted)}
+    nav{display:flex;gap:14px;flex-wrap:wrap}
+    .controls{
+      display:flex;gap:10px;flex-wrap:wrap;align-items:center;
+      margin-top:12px;
+    }
+    .input, .btn, select{
+      background:rgba(255,255,255,.06);
+      border:1px solid var(--border);
+      color:var(--fg);
+      padding:10px 12px;
+      border-radius:12px;
+      outline:none;
+    }
+    .btn{cursor:pointer;font-weight:700}
+    .btn:hover{border-color:rgba(255,255,255,.25)}
+    .hero{
+      padding:34px 0 10px;
+    }
+    .hero h1{margin:0 0 8px;font-size:34px}
+    .hero p{margin:0 0 10px;max-width:90ch}
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+      gap:12px;
+      margin:14px 0 26px;
+    }
+    .card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:16px;
+      padding:14px;
+      overflow:hidden;
+    }
+    .card h3{margin:0 0 6px;font-size:16px}
+    .card p{margin:0;font-size:13px;color:var(--muted);line-height:1.45}
+    .badge{
+      display:inline-block;
+      padding:4px 8px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      background:rgba(0,0,0,.25);
+      font-size:12px;
+      margin-right:6px;
+    }
+    .row{
+      display:grid;
+      grid-template-columns: 1fr auto;
+      gap:10px;
+      align-items:center;
+      margin-top:10px;
+    }
+    .bar{
+      height:10px;border-radius:999px;background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.10);overflow:hidden;
+    }
+    .bar > i{display:block;height:100%;width:50%;background:linear-gradient(90deg, var(--accent2), var(--accent));}
+    .kpi{
+      display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+      gap:12px;margin:18px 0 8px;
+    }
+    @media (max-width:900px){ .kpi{grid-template-columns:repeat(2,minmax(0,1fr));} }
+    .kpi .card{padding:16px}
+    .kpi .num{font-size:26px;font-weight:900;margin:2px 0 2px}
+    .section-title{
+      display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap;
+      margin:30px 0 10px;
+    }
+    .section-title h2{margin:0;font-size:22px}
+    .note{font-size:13px;color:var(--muted)}
+    .table-wrap{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:16px;
+      overflow:hidden;
+    }
+    table{width:100%;border-collapse:collapse;font-size:13px}
+    th,td{padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.08);vertical-align:top}
+    th{background:rgba(255,255,255,.05);text-align:left;position:sticky;top:0;z-index:2}
+    tr:hover td{background:rgba(255,255,255,.03)}
+    .footer{
+      border-top:1px solid var(--border);
+      padding:22px 0;color:var(--muted);font-size:12px;margin-top:38px;
+    }
+    .cols{
+      display:grid;grid-template-columns:2fr 1fr;gap:12px;
+    }
+    @media (max-width:900px){ .cols{grid-template-columns:1fr;} }
+    .log{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size:12px;
+      background:rgba(0,0,0,.35);
+      border:1px solid rgba(255,255,255,.10);
+      border-radius:14px;
+      padding:12px;
+      max-height:260px;
+      overflow:auto;
+      white-space:pre;
+    }
   </style>
 </head>
 <body>
+
+<header>
   <div class="wrap">
-    <div class="card">
-      <span class="pill">OK</span>
-      <h1>Nginx работает ✅</h1>
-      <p>Это статическая страница, отдаётся nginx.</p>
-      <p class="muted">
-        Проверь конфиг: <code>nginx -t</code> • перезагрузка: <code>systemctl reload nginx</code>
-      </p>
-      <footer>
-        <span id="ts"></span>
-      </footer>
+    <div class="top">
+      <div class="brand">
+        <span class="pill">OK <small>nginx static</small></span>
+        <div>
+          <div style="font-weight:900">Heavy Static Page</div>
+          <div class="muted" style="font-size:12px">Большой DOM (карточки + таблицы) для тестов отдачи статики</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#kpi">KPI</a>
+        <a href="#cards">Карточки</a>
+        <a href="#table">Таблица</a>
+        <a href="#logs">Логи</a>
+      </nav>
+    </div>
+
+    <div class="controls">
+      <label class="muted">Карточек:
+        <select id="cardsCount">
+          <option>200</option>
+          <option selected>800</option>
+          <option>1500</option>
+          <option>3000</option>
+        </select>
+      </label>
+
+      <label class="muted">Строк таблицы:
+        <select id="rowsCount">
+          <option>500</option>
+          <option selected>2000</option>
+          <option>5000</option>
+          <option>10000</option>
+        </select>
+      </label>
+
+      <label class="muted">Текста (KB):
+        <select id="textKB">
+          <option>64</option>
+          <option selected>256</option>
+          <option>512</option>
+          <option>1024</option>
+        </select>
+      </label>
+
+      <button class="btn" id="regen">Пересобрать страницу</button>
+      <span class="muted" id="clientTime"></span>
     </div>
   </div>
+</header>
 
-  <script>
-    const d = new Date();
-    document.getElementById('ts').textContent = `Время на клиенте: ${d.toLocaleString('ru-RU')}`;
-  </script>
+<main class="wrap">
+  <section class="hero">
+    <h1>🚀 Nginx работает и отдаёт “тяжёлую” статику</h1>
+    <p class="muted">
+      Эта страница специально генерирует много элементов, чтобы можно было гонять тесты:
+      кеш, gzip/brotli, CDN, балансировка, time-to-first-byte, keepalive, HTTP/2, лимиты.
+    </p>
+    <p class="muted">Подсказка: после загрузки открой DevTools → Network и посмотри размер/время.</p>
+  </section>
+
+  <section id="kpi">
+    <div class="section-title">
+      <h2>KPI (демо)</h2>
+      <div class="note">Отрисовка + скролл + таблица со sticky header</div>
+    </div>
+
+    <div class="kpi" id="kpiGrid">
+      <!-- KPI cards -->
+    </div>
+
+    <div class="cols">
+      <div class="card">
+        <h3>Описание</h3>
+        <p class="muted" id="bigText"></p>
+      </div>
+      <div class="card">
+        <h3>Команды</h3>
+        <p class="muted">Проверка конфига:</p>
+        <div class="log">nginx -t</div>
+        <p class="muted" style="margin-top:10px">Перезагрузка:</p>
+        <div class="log">systemctl reload nginx</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cards">
+    <div class="section-title">
+      <h2>Карточки сервисов</h2>
+      <div class="note">Генерируются на клиенте (можно выбрать 200–3000)</div>
+    </div>
+    <div class="grid" id="cardsGrid"></div>
+  </section>
+
+  <section id="table">
+    <div class="section-title">
+      <h2>Большая таблица</h2>
+      <div class="note">Строки: 500–10000 (sticky header)</div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:220px">Сервис</th>
+            <th style="width:120px">Порт</th>
+            <th style="width:120px">Статус</th>
+            <th>Описание</th>
+            <th style="width:160px">Latency (ms)</th>
+          </tr>
+        </thead>
+        <tbody id="bigTableBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="logs">
+    <div class="section-title">
+      <h2>Лог-блок (для вида)</h2>
+      <div class="note">Длинный pre, удобно проверить gzip</div>
+    </div>
+
+    <div class="log" id="logBlock"></div>
+
+    <div class="footer">
+      <div>Heavy Static Page • для тестов nginx • <span id="buildInfo"></span></div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  const services = [
+    {name:"nginx", port:80, desc:"Web server / reverse proxy"},
+    {name:"grafana", port:3000, desc:"Dashboards & visualization"},
+    {name:"prometheus", port:9090, desc:"Metrics & alerting"},
+    {name:"node_exporter", port:9100, desc:"Linux metrics exporter"},
+    {name:"postgresql", port:5432, desc:"Relational database"},
+    {name:"redis", port:6379, desc:"In-memory key/value store"},
+    {name:"rabbitmq", port:5672, desc:"Message broker"},
+    {name:"kibana", port:5601, desc:"Logs visualization"},
+    {name:"elasticsearch", port:9200, desc:"Search & analytics engine"},
+    {name:"loki", port:3100, desc:"Log aggregation"},
+    {name:"tempo", port:3200, desc:"Tracing backend"},
+    {name:"minio", port:9000, desc:"S3-compatible storage"},
+  ];
+
+  const $ = (id) => document.getElementById(id);
+
+  function rand(min, max){ return Math.floor(Math.random() * (max - min + 1)) + min; }
+  function pick(arr){ return arr[rand(0, arr.length - 1)]; }
+
+  function formatBytes(bytes){
+    const units = ["B","KB","MB","GB"];
+    let i=0, n=bytes;
+    while(n>=1024 && i<units.length-1){ n/=1024; i++; }
+    return `${n.toFixed(i===0?0:1)} ${units[i]}`;
+  }
+
+  function buildKPI(cardsCount, rowsCount, textKB){
+    const kpi = [
+      {t:"Карточек", v: cardsCount.toString()},
+      {t:"Строк таблицы", v: rowsCount.toString()},
+      {t:"Текст", v: textKB + " KB"},
+      {t:"User Agent", v: navigator.userAgent.split(" ").slice(0,3).join(" ") + " …"},
+    ];
+    const grid = $("kpiGrid");
+    grid.innerHTML = "";
+    for(const item of kpi){
+      const el = document.createElement("div");
+      el.className = "card";
+      el.innerHTML = `<div class="muted" style="font-size:12px">${item.t}</div>
+                      <div class="num">${item.v}</div>
+                      <div class="bar"><i style="width:${rand(20,95)}%"></i></div>`;
+      grid.appendChild(el);
+    }
+  }
+
+  function buildBigText(textKB){
+    // ~1KB ≈ 1024 chars here (roughly); good enough for “weight”
+    const chunk = "Nginx static demo — быстрый текст для gzip/caching тестов. ";
+    const target = textKB * 1024;
+    let out = "";
+    while(out.length < target) out += chunk;
+    $("bigText").textContent = out.slice(0, target);
+  }
+
+  function buildCards(count){
+    const grid = $("cardsGrid");
+    grid.innerHTML = "";
+    const frag = document.createDocumentFragment();
+
+    for(let i=1;i<=count;i++){
+      const s = pick(services);
+      const status = (i % 17 === 0) ? "Degraded" : ((i % 29 === 0) ? "Down" : "Running");
+      const latency = rand(1, 250);
+      const cpu = rand(1, 95);
+      const mem = rand(64, 8192);
+      const el = document.createElement("div");
+      el.className = "card";
+      el.innerHTML = `
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+          <h3 style="margin:0">${s.name} <span class="muted" style="font-weight:600">#${i}</span></h3>
+          <span class="badge">${status}</span>
+        </div>
+        <p>${s.desc}</p>
+        <div class="row">
+          <div class="muted">port: <b style="color:var(--fg)">${s.port}</b> • latency: <b style="color:var(--fg)">${latency}ms</b></div>
+          <div class="muted" title="примерный вес">${formatBytes(mem * 1024)}</div>
+        </div>
+        <div class="row">
+          <div class="bar" title="CPU"><i style="width:${cpu}%"></i></div>
+          <div class="muted">${cpu}%</div>
+        </div>
+      `;
+      frag.appendChild(el);
+    }
+    grid.appendChild(frag);
+  }
+
+  function buildTable(rows){
+    const body = $("bigTableBody");
+    body.innerHTML = "";
+    const frag = document.createDocumentFragment();
+
+    for(let i=1;i<=rows;i++){
+      const s = pick(services);
+      const status = (i % 17 === 0) ? "DEGRADED" : ((i % 29 === 0) ? "DOWN" : "OK");
+      const latency = rand(1, 500);
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${s.name}-${String(i).padStart(5,"0")}</td>
+        <td>${s.port}</td>
+        <td>${status}</td>
+        <td class="muted">Synthetic row for testing scroll/network/cache. Seed=${i} Service=${s.name}. Lorem ipsum dolor sit amet.</td>
+        <td>${latency}</td>
+      `;
+      frag.appendChild(tr);
+    }
+    body.appendChild(frag);
+  }
+
+  function buildLogs(lines){
+    const now = new Date();
+    let out = "";
+    for(let i=1;i<=lines;i++){
+      const s = pick(services);
+      const code = [200,200,200,200,304,404,502][rand(0,6)];
+      const ms = rand(1, 900);
+      out += `${now.toISOString()} host=web01 app=${s.name} code=${code} time_ms=${ms} msg="synthetic log line ${i}"\n`;
+    }
+    $("logBlock").textContent = out;
+  }
+
+  function rebuild(){
+    const cardsCount = parseInt($("cardsCount").value, 10);
+    const rowsCount  = parseInt($("rowsCount").value, 10);
+    const textKB     = parseInt($("textKB").value, 10);
+
+    buildKPI(cardsCount, rowsCount, textKB);
+    buildBigText(textKB);
+    buildCards(cardsCount);
+    buildTable(rowsCount);
+    buildLogs(Math.max(800, Math.floor(rowsCount / 2)));
+
+    const t = new Date();
+    $("clientTime").textContent = "Время на клиенте: " + t.toLocaleString("ru-RU");
+    $("buildInfo").textContent = `cards=${cardsCount}, rows=${rowsCount}, text=${textKB}KB`;
+  }
+
+  $("regen").addEventListener("click", rebuild);
+  rebuild();
+})();
+</script>
+
 </body>
 </html>

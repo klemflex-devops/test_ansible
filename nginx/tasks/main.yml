@@ -18,8 +18,8 @@
   copy:
     src: files/index.html
     dest: /var/www/html/index.html
-    owner: root
-    mode: '0640'
+    owner: www-data
+    mode: '0644'
   notify:
     - nginx systemd reboot
 # tasks file for nginx
