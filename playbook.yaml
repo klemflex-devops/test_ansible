@@ -24,5 +24,4 @@
         text: " Ansible Notification\nHost: {{ inventory_hostname }}\nStatus: {{ task_status | default('completed') }}"
       status_code: 200
     # Выполняем только один раз и на локальной машине
-    delegate_to: localhost 
-    run_once: true 
+    delegate_to: localhost
