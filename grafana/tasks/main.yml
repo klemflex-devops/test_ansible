@@ -1,3 +1,4 @@
+block:
 - name: Check installed Grafana
   command: which grafana-server
   register: grafana_installed
@@ -33,7 +34,12 @@
       name: python3-dnf
       name: https://dl.grafana.com/oss/release/grafana_{{ grafana_version }}_amd64.rpm
   when: ansible_os_family == "RedHat"
+rescue:
+- name: Install error 
+  debug:
+    msg: "Grafana installing error"
 
+block:
 - name: Copy Grafana config
   template:
     src: templates/grafana.ini.j2
@@ -42,3 +48,11 @@
     group: grafana
     mode: '0640'
   notify: Restart Grafana
+rescue:
+- name: Config error
+  debug:
+    msg: "Error with grafana templates"
+always:
+- name: Check always
+  debug:
+    msg: "Always goods :)"
