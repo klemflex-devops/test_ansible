@@ -42,7 +42,7 @@ rescue:
 block:
 - name: Copy Grafana config
   template:
-    src: templates/grafana.ini.j2
+    src: templates/grafana123123.ini.j2
     dest: /etc/grafana/grafana.ini
     owner: root
     group: grafana
