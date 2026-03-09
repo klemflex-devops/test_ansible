@@ -13,7 +13,7 @@ module "yc_instances_node" {
     }
     "vm-grafana" = {
       name = "s3205831-grafana"
-        node_count = 0
+        node_count = 1
         image_id = "fd8429vdm30a3688t25j"
         size_boot = 30
         resources = {
@@ -23,7 +23,7 @@ module "yc_instances_node" {
     }
     "vm-influxdb" = {
       name = "s3205831-influxdb"
-        node_count = 0
+        node_count = 1
         image_id = "fd8429vdm30a3688t25j"
         size_boot = 50
         resources = {
@@ -33,7 +33,7 @@ module "yc_instances_node" {
     }
     "vm-test" = {
       name = "s3205831-test"
-        node_count = 0
+        node_count = 3
         image_id = "fd8429vdm30a3688t25j"
         size_boot = 30
         resources = {
