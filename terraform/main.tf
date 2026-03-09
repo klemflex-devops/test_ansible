@@ -4,17 +4,11 @@ module "yc_instances_node" {
     "vm-master" = {
         name = "s3205831-ansible-master"
         node_count = 1
-        image_id = "fd835npr436ep5g144gq"  
+        size_boot = 40
+        image_id = "fd8429vdm30a3688t25j"  
         resources = {
             cores = 4
             memory = 4
-        }
-        extra_disks = {
-          "backup" = {
-            name = "s3205831-backup"
-            size = 40
-            type = "network-hdd"
-            }
         }
     }
     "vm-grafana" = {
