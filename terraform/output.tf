@@ -12,19 +12,19 @@ output "ansible_inventory" {
         [grafana]
         ${join("\n", [
         for name, ip in module.yc_instances_node.external_IP :
-        "${name} ansible_host=${ip}" if can(regex("^grafana", name))
+        "${name} ansible_host=${ip}" if can(regex("^s3205831-grafana", name))
         ])}
 
         [influxdb]
         ${join("\n", [
         for name, ip in module.yc_instances_node.external_IP :
-        "${name} ansible_host=${ip}" if can(regex("^influxdb", name))
+        "${name} ansible_host=${ip}" if can(regex("^s3205831-influxdb", name))
         ])}
 
         [workers]
         ${join("\n", [
         for name, ip in module.yc_instances_node.external_IP :
-        "${name} ansible_host=${ip}" if can(regex("^worker", name))
+        "${name} ansible_host=${ip}" if can(regex("^s3205831-worker", name))
         ])}
         EOT
 }
