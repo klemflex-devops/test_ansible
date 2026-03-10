@@ -9,10 +9,22 @@ output "external_ip" {
 
 output "ansible_inventory" {
   value = <<EOT
-    [servers]
-    ${join("\n", [
-    for name, ip in module.yc_instances_node.external_IP :
-    "${name} ansible_host=${ip}"
-    ])}
-    EOT
+        [grafana]
+        ${join("\n", [
+        for name, ip in module.yc_instances_node.external_IP :
+        "${name} ansible_host=${ip}" if can(regex("^grafana", name))
+        ])}
+
+        [influxdb]
+        ${join("\n", [
+        for name, ip in module.yc_instances_node.external_IP :
+        "${name} ansible_host=${ip}" if can(regex("^influxdb", name))
+        ])}
+
+        [workers]
+        ${join("\n", [
+        for name, ip in module.yc_instances_node.external_IP :
+        "${name} ansible_host=${ip}" if can(regex("^worker", name))
+        ])}
+        EOT
 }
