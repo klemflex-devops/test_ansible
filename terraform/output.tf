@@ -8,7 +8,7 @@ output "external_ip" {
 }
 
 output "ansible_inventory" {
-  value = <<EOT
+  value = <<-EOT
         [grafana]
         ${join("\n", [
         for name, ip in module.yc_instances_node.external_IP :
