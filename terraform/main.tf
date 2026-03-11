@@ -21,14 +21,14 @@ module "yc_instances_node" {
             memory = 4
         }
     }
-    "vm-workers" = {
-      name = "s3205831-workers"
-        node_count = 3
+    "vm-loki" = {
+      name = "s3205831-loki"
+        node_count = 1
         image_id = "fd8429vdm30a3688t25j"
         size_boot = 30
         resources = {
             cores = 2
-            memory = 4
+            memory = 2
         }
     }
   }
