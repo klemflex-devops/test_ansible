@@ -26,5 +26,12 @@ output "ansible_inventory" {
         for name, ip in module.yc_instances_node.external_IP :
         "${name} ansible_host=${ip}" if can(regex("^s3205831-worker", name))
         ])}
+
+        [loki]
+        ${join("\n", [
+        for name, ip in module.yc_instances_node.external_IP :
+        "${name} ansible_host=${ip}" if can(regex("^s3205831-loki", name))
+        ])}
+
         EOT
 }
