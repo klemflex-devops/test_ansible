@@ -3,7 +3,7 @@ module "yc_instances_node" {
   vm_configure = {
     "vm-grafana" = {
       name = "s3205831-grafana"
-        node_count = 1
+        node_count = 0
         image_id = "fd8429vdm30a3688t25j"
         size_boot = 30
         resources = {
@@ -13,7 +13,7 @@ module "yc_instances_node" {
     }
     "vm-influxdb" = {
       name = "s3205831-influxdb"
-        node_count = 1
+        node_count = 0
         image_id = "fd8429vdm30a3688t25j"
         size_boot = 50
         resources = {
@@ -23,7 +23,7 @@ module "yc_instances_node" {
     }
     "vm-loki" = {
       name = "s3205831-loki"
-        node_count = 1
+        node_count = 0
         image_id = "fd8429vdm30a3688t25j"
         size_boot = 30
         resources = {
@@ -36,6 +36,7 @@ module "yc_instances_node" {
         node_count = 3
         image_id = "fd8429vdm30a3688t25j"
         size_boot = 30
+        nat = true
         resources = {
             cores = 2
             memory = 2
